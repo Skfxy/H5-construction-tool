@@ -1,0 +1,13 @@
+{
+  "port": "4000",
+  "adminAccount": "admin",
+  "db": {
+    "servername": "localhost",
+    "DATABASE": "admin",
+    "port": 27017,
+    "user": "admin",
+    "pass": "govestequark",
+    "authSource": ""
+  },
+  "baseURL": ""
+}

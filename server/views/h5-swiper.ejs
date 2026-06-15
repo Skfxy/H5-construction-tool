@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="/third-libs/vue.js"></script>
+    <link rel="stylesheet" href="/third-libs/animate.min.css" />
+    <title><%= pageData.shareConfig && pageData.shareConfig.title ? pageData.shareConfig.title : '' %></title>
+    <!-- <meta property="og:url" content="http://dpub.didi.cn/" /> -->
+    <!--标题-->
+    <meta property="og:title" content="" />
+    <!--描述-->
+    <meta
+      property="og:description"
+      content=""
+    />
+    <!--预览图，建议至少 200 * 200 像素-->
+    <meta
+      id="metaDescription"
+      property="og:image"
+      content=""
+    />
+    <!--app_id，通过在 Facebook 开放平台注册应用获得-->
+    <!--巴西 99taxis.mobi 域名下的页面请填写 '683536831842219' -->
+    <meta property="fb:app_id" content="683536831842219" />
+    <!-- twitter share config -->
+    <!--必填，形式固定-->
+    <meta name="twitter:card" content="summary" />
+    <!--标题-->
+    <meta name="twitter:title" content="" />
+    <!--描述-->
+    <meta
+      name="twitter:description"
+      content=""
+    />
+    <!--预览图-->
+    <meta
+      name="twitter:image"
+      content="https://light.scjtzl.cn/quark/image_lib/admin/1748600657745/11.jpg"
+    />
+    <link rel="stylesheet" href="/third-libs/swiper.min.css" />
+    <script src="/third-libs/swiper.min.js"></script>
+    <!--引入模板-->
+    <script src="/engine_libs/h5-swiper/page-engine.umd.js"></script>
+    <link rel="stylesheet" href="/engine_libs/h5-swiper/page-engine.css" />
+
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+    <script>
+      window._pageData = <%- JSON.stringify(pageData) %>
+      console.log("Page data:", window._pageData.shareConfig);
+      document.addEventListener("DOMContentLoaded", function() {
+        var condition = true; // 你的条件
+        var meta = document.getElementById('metaDescription');
+        
+        var content = window._pageData.shareConfig ? 'https://light.scjtzl.cn' + window._pageData.shareConfig.coverImage : 'https://light.scjtzl.cn' + window._pageData.shareConfig.coverImage;
+        meta.setAttribute('content', content);
+    });
+      // var metaDescription = 'https://light.scjtzl.cn' + pageData.shareConfig.coverImage;
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <engine-h5-swiper />
+    </div>
+    <script>
+      new Vue({
+        el: "#app",
+      });
+    </script>
+    <script>
+      eval(window._pageData.script);
+      
+    </script>
+  </body>
+</html>
